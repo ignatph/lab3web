@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Лабораторная работа 3</title>
+    <meta charset="UTF-8"/>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <table class="layout">
+        <tr>
+            <td>
+                <header id="main-header">
+                    <h1>Лабораторная работа 1</h1>
+                    <p>Выполнил: Пахомов Игнат P3113 Вариант 1733</p>
+                </header>
+
+                <h:messages id="app-messages" showDetail="true" styleClass="jsf-messages"/>
+
+                <table>
+                    <tr>
+                        <td width="50%" valign="top">
+                            <h:form id="input-form">
+                                <table class="form-table">
+                                    <tr>
+                                        <td>
+                                            <div class="form-group">
+                                                <label>Выберите координату X:</label>
+                                                <h:inputHidden id="x" value="#{pointFormBean.x}"/>
+                                                <div class="radio-group" id="x-radio">
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="-3" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>-3</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="-2" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>-2</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="-1" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>-1</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="0" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>0</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="1" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>1</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="2" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>2</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="3" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>3</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="4" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>4</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="x-value" value="5" class="x-radio" onclick="document.getElementById('input-form:x').value = this.value;"/>
+                                                        <span>5</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="form-group">
+                                                <label for="y">Введите координату Y (-3 ... 3):</label>
+                                                <h:inputText id="y" 
+                                                           value="#{pointFormBean.y}" 
+                                                           required="true"
+                                                           styleClass="y-input"
+                                                           onblur="validateAndClampY(this)">
+                                                    <f:validateDoubleRange minimum="-3" maximum="3"/>
+                                                </h:inputText>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="form-group">
+                                                <label>Выберите радиус R:</label>
+                                                <h:inputHidden id="r" value="#{pointFormBean.r}"/>
+                                                <div class="radio-container">
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="r-value" value="1" class="r-radio" onclick="document.getElementById('input-form:r').value = this.value; if(typeof window.appState !== 'undefined') { window.appState.currentR = parseFloat(this.value); if(typeof drawGraphWithPoints === 'function') drawGraphWithPoints(window.appState.currentR); }"/>
+                                                        <span>1</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="r-value" value="1.5" class="r-radio" onclick="document.getElementById('input-form:r').value = this.value; if(typeof window.appState !== 'undefined') { window.appState.currentR = parseFloat(this.value); if(typeof drawGraphWithPoints === 'function') drawGraphWithPoints(window.appState.currentR); }"/>
+                                                        <span>1.5</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="r-value" value="2" class="r-radio" onclick="document.getElementById('input-form:r').value = this.value; if(typeof window.appState !== 'undefined') { window.appState.currentR = parseFloat(this.value); if(typeof drawGraphWithPoints === 'function') drawGraphWithPoints(window.appState.currentR); }"/>
+                                                        <span>2</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="r-value" value="2.5" class="r-radio" onclick="document.getElementById('input-form:r').value = this.value; if(typeof window.appState !== 'undefined') { window.appState.currentR = parseFloat(this.value); if(typeof drawGraphWithPoints === 'function') drawGraphWithPoints(window.appState.currentR); }"/>
+                                                        <span>2.5</span>
+                                                    </label>
+                                                    <label class="radio-label">
+                                                        <input type="radio" name="r-value" value="3" class="r-radio" onclick="document.getElementById('input-form:r').value = this.value; if(typeof window.appState !== 'undefined') { window.appState.currentR = parseFloat(this.value); if(typeof drawGraphWithPoints === 'function') drawGraphWithPoints(window.appState.currentR); }"/>
+                                                        <span>3</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <h:commandButton value="Проверить" 
+                                                           id="submit-btn"
+                                                           styleClass="btn-primary"
+                                                           action="#{pointFormBean.submit}">
+                                                <f:ajax execute="input-form" 
+                                                        render="resultsWrapper graph-data"
+                                                        onevent="handleSubmitUpdate"/>
+                                            </h:commandButton>
+                                            <h:commandButton value="Очистить историю" 
+                                                           id="clear-history"
+                                                           styleClass="btn-clear"
+                                                           action="#{pointFormBean.clear}">
+                                                <f:ajax execute="@this" 
+                                                        render="resultsWrapper graph-data"
+                                                        onevent="handleClearUpdate"/>
+                                            </h:commandButton>
+                                            <h:link outcome="start" 
+                                                    styleClass="btn-back" 
+                                                    value="← На стартовую"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </h:form>
+                        </td>
+                        <td width="50%" valign="top">
+                            <div class="graph-container">
+                                <h3>График области попадания</h3>
+                                <h:panelGroup id="graph-wrapper" layout="block">
+                                    <canvas id="coordinatePlane" width="400" height="400"></canvas>
+                                </h:panelGroup>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <h:panelGroup id="resultsWrapper" layout="block">
+                    <table id="results-table">
+                        <thead>
+                        <tr>
+                            <th>X</th>
+                            <th>Y</th>
+                            <th>R</th>
+                            <th>Результат</th>
+                            <th>Текущее время</th>
+                            <th>Время работы (мкс)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <ui:repeat value="#{resultsBean.entries}" var="entry">
+                            <tr>
+                                <td><h:outputText value="#{entry.x}"><f:convertNumber minFractionDigits="3" maxFractionDigits="3"/></h:outputText></td>
+                                <td><h:outputText value="#{entry.y}"><f:convertNumber minFractionDigits="3" maxFractionDigits="3"/></h:outputText></td>
+                                <td><h:outputText value="#{entry.r}"><f:convertNumber minFractionDigits="2" maxFractionDigits="2"/></h:outputText></td>
+                                <td><h:outputText value="#{entry.hit ? 'Попадание' : 'Промах'}" styleClass="#{entry.hit ? 'result-hit' : 'result-miss'}"/></td>
+                                <td><h:outputText value="#{entry.createdAt}"><f:convertDateTime type="localDateTime" pattern="dd.MM.yyyy HH:mm:ss"/></h:outputText></td>
+                                <td><h:outputText value="#{entry.executionMicros}"><f:convertNumber groupingUsed="true"/></h:outputText></td>
+                            </tr>
+                        </ui:repeat>
+                        <ui:fragment rendered="#{empty resultsBean.entries}">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 20px;">
+                                    Нет данных
+                                </td>
+                            </tr>
+                        </ui:fragment>
+                        </tbody>
+                    </table>
+                </h:panelGroup>
+            </td>
+        </tr>
+    </table>
+
+    <h:outputText id="graph-data" value="#{pointFormBean.resultsJson}" escape="false" style="display:none;" styleClass="graph-data-json"/>
+
+    <h:form id="canvas-form" style="display:none;">
+        <h:inputHidden id="canvas-x" value="#{pointFormBean.canvasX}"/>
+        <h:inputHidden id="canvas-y" value="#{pointFormBean.canvasY}"/>
+        <h:inputHidden id="canvas-r" value="#{pointFormBean.r}"/>
+        <h:commandButton id="canvas-submit" action="#{pointFormBean.handleCanvasClick}">
+            <f:ajax execute="@this canvas-x canvas-y canvas-r" 
+                    render="resultsWrapper graph-data"
+                    onevent="handleCanvasSubmitUpdate"/>
+        </h:commandButton>
+    </h:form>
+
+    <h:outputScript library="static" name="js/utils.js"/>
+    <h:outputScript library="static" name="js/graph.js"/>
+    <h:outputScript library="static" name="js/validation.js"/>
+    <h:outputScript library="static" name="js/rChangeHandler.js"/>
+    <h:outputScript library="static" name="js/clickGraphHandler.js"/>
+</h:body>
+</html>

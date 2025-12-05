@@ -1,0 +1,326 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f0f8ff;
+}
+
+table.layout {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f5f5f5;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table.layout td {
+    padding: 20px;
+    vertical-align: top;
+}
+
+#main-header {
+    background: #808080;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px 10px 0 0;
+    font-family: cursive;
+    color: #ffebcd;
+    font-size: 1.2em;
+}
+
+#main-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+#main-header p {
+    margin: 10px 0 0;
+    font-size: 16px;
+}
+
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.form-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.form-group label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.radio-label {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    background-color: #f8f8f8;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+    display: inline-block;
+    font-weight: normal;
+}
+
+.radio-label:hover {
+    background-color: #e8e8e8;
+}
+
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+.radio-label input[type="radio"]:checked + span,
+.radio-label:has(input[type="radio"]:checked) {
+    background-color: #666;
+    color: white;
+    border-color: #555;
+}
+
+.x-radio:checked + span {
+    background-color: #666 !important;
+    color: white !important;
+}
+
+.radio-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.radio-container .radio-label {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    background-color: #f8f8f8;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.radio-container .radio-label:hover {
+    background-color: #e8e8e8;
+}
+
+.radio-container .radio-label input[type="radio"] {
+    display: none;
+}
+
+.r-radio:checked + span {
+    background-color: #666 !important;
+    color: white !important;
+}
+
+.y-input,
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.y-input:focus,
+input[type="text"]:focus {
+    border-color: #666;
+    outline: none;
+    box-shadow: 0 0 5px rgba(102, 102, 102, 0.5);
+}
+
+.input-hint {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+button[type="submit"],
+#submit-btn,
+.btn-primary {
+    background: #666;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 2% 2% 2% 0;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button[type="submit"]:hover,
+#submit-btn:hover,
+.btn-primary:hover {
+    background: #555;
+}
+
+#clear-history,
+.btn-clear {
+    background: #dc3545;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 2% 2% 2% 0;
+    text-decoration: none;
+    display: inline-block;
+}
+
+#clear-history:hover,
+.btn-clear:hover {
+    background: #c82333;
+}
+
+.btn-back {
+    background: #6c757d;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 2% 2% 2% 0;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-back:hover {
+    background: #5a6268;
+}
+
+#results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+#results-table th {
+    background: #808080;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+#results-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+#results-table tr:hover {
+    background-color: #f0f0f0;
+}
+
+.result-hit {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.result-miss {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.graph-container {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#coordinatePlane {
+    background-color: white;
+    border: 1px solid #2c3e50;
+    border-radius: 5px;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.error-border {
+    border-color: #dc3545 !important;
+}
+
+.app-root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.start-grid {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.start-card {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    text-align: center;
+}
+
+.start-card__title {
+    color: #808080;
+    margin-bottom: 20px;
+}
+
+.start-clock {
+    font-size: 24px;
+    font-weight: bold;
+    color: #666;
+    margin: 30px 0;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.start-link {
+    margin-top: 30px;
+}
+
+.ui-button {
+    display: inline-block;
+    background: #666;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.ui-button:hover {
+    background: #555;
+}

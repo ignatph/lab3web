@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Лабораторная работа 3 — стартовая страница</title>
+    <meta charset="UTF-8"/>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <table class="layout">
+        <tr>
+            <td>
+                <header id="main-header">
+                    <h1>Лабораторная работа 3</h1>
+                    <p>Выполнил: Пахомов Игнат P3113 Вариант 1733</p>
+                </header>
+
+                <div style="padding: 40px; text-align: center;">
+                    <h2 style="color: #808080; margin-bottom: 20px;">Стартовая страница приложения</h2>
+
+                    <h:form id="clock-form">
+                        <h:panelGroup id="clock" layout="block" styleClass="start-clock" style="margin-top: 20px; font-size: 24px; font-weight: bold; color: #2196F3;">
+                            <h:outputText value="#{clockBean.currentTime}"/>
+                        </h:panelGroup>
+                        <h:commandButton id="clock-update" style="display:none;">
+                            <f:ajax render="clock"/>
+                        </h:commandButton>
+                    </h:form>
+                    <h:outputScript>
+                        (function() {
+                            setInterval(function() {
+                                var btn = document.getElementById('clock-form:clock-update');
+                                if (btn) {
+                                    if (typeof jsf !== 'undefined' &amp;&amp; jsf.ajax) {
+                                        jsf.ajax.request(btn, null, {render: 'clock-form:clock'});
+                                    } else if (btn.onclick) {
+                                        btn.onclick();
+                                    }
+                                }
+                            }, 13000);
+                        })();
+                    </h:outputScript>
+
+                    <div class="start-link">
+                        <h:link outcome="main" styleClass="ui-button" value="Перейти к основной странице"/>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</h:body>
+</html>
